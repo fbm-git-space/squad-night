@@ -230,7 +230,9 @@ export function FinishTheXiGame() {
           <p className="mt-1 text-sm text-white/75">
             {state.status === "won"
               ? `${lineup.team} ${lineup.formation} · vs ${lineup.opponent}`
-              : `You got ${state.solvedIds.length}/${targetCount} · ${lineup.team} ${lineup.formation}`}
+              : state.gaveUp
+                ? `${lineup.team} ${lineup.formation} · shareable score`
+                : `You got ${state.solvedIds.length}/${targetCount} · ${lineup.team} ${lineup.formation}`}
           </p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
             <button type="button" className="btn-primary px-4 py-2 text-sm" onClick={share}>
