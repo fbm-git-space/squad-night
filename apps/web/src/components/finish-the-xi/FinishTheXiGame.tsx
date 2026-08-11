@@ -52,8 +52,10 @@ function endTitle(state: DailyPersist, target: number): string {
     const n = state.solvedIds.length;
     if (n >= Math.ceil(target * 0.7)) return `Nice effort — ${n}/${target}`;
     if (n > 0) return `You got ${n}/${target}`;
-    return "Revealed";
+    return `Today's score — 0/${target}`;
   }
+  const n = state.solvedIds.length;
+  if (n > 0) return `You got ${n}/${target}`;
   return "Out of guesses";
 }
 
