@@ -24,6 +24,7 @@ import {
   puzzleNumberFromEpoch,
   todayISO,
 } from "@/lib/daily/date";
+import { formatShare } from "@/lib/daily/share";
 import { ClubGuessInput } from "./ClubGuessInput";
 import { GuessRow } from "./GuessRow";
 import { NationalityTreemap } from "./NationalityTreemap";
@@ -55,7 +56,16 @@ function buildShareText(state: ClubDailyState, won: boolean): string {
   const grid = state.guesses
     .map((guess) => proximityEmoji(guess.proximity, guess.exact))
     .join("");
-  return `Club Guesser #${number} ${score}/6\n${grid}\n\nSquad Night`;
+  const pride = won
+    ? state.guesses.length <= 3
+      ? "Spotted the club early 👀"
+      : "Club unlocked"
+    : "Guess the club from the squad flags — beat my score?";
+
+  return formatShare(
+    [`Club Guesser #${number} · ${score}/6`, grid, "", pride],
+    "/club-guesser",
+  );
 }
 
 export function ClubGuesserGame() {

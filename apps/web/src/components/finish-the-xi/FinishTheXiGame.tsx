@@ -8,6 +8,7 @@ import {
   puzzleNumber,
   utcDateKey,
 } from "@/lib/daily/date";
+import { formatShare } from "@/lib/daily/share";
 import { lineupForDate } from "@/lib/finish-the-xi/lineups";
 import { isCorrectGuess } from "@/lib/finish-the-xi/match";
 import {
@@ -34,16 +35,22 @@ function buildShareText(state: DailyPersist, lineup: ReturnType<typeof lineupFor
     .map((player) => {
       if (lineup.revealedIds.includes(player.id)) return "⬜";
       if (state.solvedIds.includes(player.id)) return "🟩";
-      if (state.status !== "playing") return "🟨";
+      if (state.status !== "playing") return "⬛";
       return "⬛";
     })
     .join("");
 
-  return `Finish the XI #${num} ${score}
-${lineup.team} · ${lineup.year}
-${grid}
+  const pride =
+    state.status === "won"
+      ? "XI complete ✨"
+      : solved >= Math.ceil(target * 0.7)
+        ? "Solid score — can you beat it?"
+        : "Can you finish today's iconic XI?";
 
-Squad Night`;
+  return formatShare(
+    [`Finish the XI #${num} · ${score}`, `${lineup.team} · ${lineup.year}`, grid, "", pride],
+    "/finish-the-xi",
+  );
 }
 
 function endTitle(state: DailyPersist, target: number): string {

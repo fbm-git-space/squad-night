@@ -14,5 +14,5 @@ export function shareFooter(path: string): string {
 }
 
 export function formatShare(lines: string[], path: string): string {
-  return `${lines.filter(Boolean).join("\n")}\n\n${shareFooter(path)}`;
+  return `${lines.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd()}\n\n${shareFooter(path)}`;
 }

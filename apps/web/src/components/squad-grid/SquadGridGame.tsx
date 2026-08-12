@@ -33,7 +33,8 @@ function filledCount(state: DailyPersist): number {
 }
 
 function buildShareText(state: DailyPersist, puzzleNum: number): string {
-  const score = `${filledCount(state)}/9`;
+  const n = filledCount(state);
+  const score = `${n}/9`;
   const lines: string[] = [];
   for (let r = 0; r < 3; r++) {
     let row = "";
@@ -44,13 +45,17 @@ function buildShareText(state: DailyPersist, puzzleNum: number): string {
     }
     lines.push(row);
   }
+  const pride =
+    state.status === "won"
+      ? "Grid complete ✨"
+      : n >= 7
+        ? "So close — can you clear it?"
+        : n >= 5
+          ? "Solid grid — beat my score?"
+          : "Match the axes — can you finish today's grid?";
+
   return formatShare(
-    [
-      `Squad Grid #${puzzleNum} · ${score}`,
-      ...lines,
-      "",
-      "Match the axes — can you finish today's grid?",
-    ],
+    [`Squad Grid #${puzzleNum} · ${score}`, ...lines, "", pride],
     "/squad-grid",
   );
 }
