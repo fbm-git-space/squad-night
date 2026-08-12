@@ -115,6 +115,22 @@ export default function HomePage() {
                 </span>
               </div>
             </Link>
+
+            <Link href="/squad-grid" className="mode-tile group block w-full text-left">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="font-display text-3xl tracking-wide text-white transition group-hover:text-gold">
+                    Squad Grid
+                  </p>
+                  <p className="mt-1 text-sm text-white/55">
+                    Solo · daily · match players to row × column clues
+                  </p>
+                </div>
+                <span className="mt-1 text-white/30 transition group-hover:translate-x-0.5 group-hover:text-gold">
+                  →
+                </span>
+              </div>
+            </Link>
           </div>
         ) : (
           <div className="home-modes card-surface w-full space-y-4 p-6 text-left">
